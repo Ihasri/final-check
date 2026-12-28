@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-12-28T11:49:35.332Z",
+  "disclaimer": "Synthetic FFmpeg-generated 5s clips only. Not tested on real multi-scene client edits or Telugu text.",
+  "model": "gemini-3.5-flash-lite",
+  "summary": {
+    "totalClips": 9,
+    "plantedMistakesCaught": "7/7",
+    "cleanClipOutcome": "pass_ok",
+    "blindSpotOutcome": "expected_miss",
+    "avgElapsedMs": 3943
+  },
+  "results": [
+    {
+      "name": "clean_pass",
+      "group": "synthetic",
+      "expected": "pass (0 issues)",
+      "outcome": "pass_ok",
+      "audioIssueCount": 0,
+      "visualIssueCount": 0,
+      "elapsedMs": 6562,
+      "visualError": null,
+      "issues": []
+    },
+    {
+      "name": "silence_gap",
+      "group": "synthetic",
+      "expected": "ffmpeg silence (>2s at ~1s)",
+      "outcome": "caught",
+      "audioIssueCount": 1,
+      "visualIssueCount": 0,
+      "elapsedMs": 1530,
+      "visualError": null,
+      "issues": [
+        {
+          "source": "ffmpeg",
+          "timestampSec": 1,
+          "ruleText": "Audio must not have silence longer than 2 seconds.",
+          "detail": "Silence lasted 3.00s (from 1.00s to 4.00s).",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "name": "no_audio",
+      "group": "synthetic",
+      "expected": "ffmpeg missing audio stream",
+      "outcome": "caught",
+      "audioIssueCount": 1,
+      "visualIssueCount": 0,
+      "elapsedMs": 954,
+      "visualError": null,
+      "issues": [
+        {
+          "source": "ffmpeg",
+          "timestampSec": null,
+          "ruleText": "Video must include an audio stream.",
+          "detail": "No audio stream was found by ffprobe.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "clipping_audio",
+      "group": "synthetic",
+      "expected": "ffmpeg peak clipping (>= -0.5 dB)",
+      "outcome": "caught",
+      "audioIssueCount": 1,
+      "visualIssueCount": 0,
+      "elapsedMs": 5345,
+      "visualError": null,
+      "issues": [
+        {
+          "source": "ffmpeg",
+          "timestampSec": null,
+          "ruleText": "Peak audio volume must stay below -0.5 dB to avoid clipping.",
+          "detail": "Measured max_volume is 0.0 dB (threshold: >= -0.5 dB).",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "name": "yellow_subtitle",
+      "group": "synthetic",
+      "expected": "gemini wrong subtitle color",
+      "outcome": "caught",
+      "audioIssueCount": 0,
+      "visualIssueCount": 3,
+      "elapsedMs": 6150,
+      "visualError": null,
+      "issues": [
+        {
+          "source": "gemini",
+          "timestampSec": 0,
+          "ruleText": "Subtitles must be white only.",
+          "detail": "The subtitles are yellow instead of white.",
+          "severity": "error"
+        },
+        {
+          "source": "gemini",
+          "timestampSec": 2,
+          "ruleText": "Subtitles must be white only.",
+          "detail": "The subtitles are yellow instead of white.",
+          "severity": "error"
+        },
+        {
+          "source": "gemini",
+          "timestampSec": 4,
+          "ruleText": "Subtitles must be white only.",
+          "detail": "The subtitles are yellow instead of white.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "spelling_typo",
+      "group": "synthetic",
+      "expected": "gemini spelling error",
+      "outcome": "caught",
+      "audioIssueCount": 0,
+      "visualIssueCount": 3,
+      "elapsedMs": 7380,
+      "visualError": null,
+      "issues": [
+        {
+          "source": "gemini",
+          "timestampSec": 0,
+          "ruleText": "English spelling errors in any visible on-screen text.",
+          "detail": "The words 'Subcribe' and 'vedios' are misspelled. It should be 'Subscribe' and 'videos'.",
+          "severity": "warning"
+        },
+        {
+          "source": "gemini",
+          "timestampSec": 2,
+          "ruleText": "English spelling errors in any visible on-screen text.",
+          "detail": "The words 'Subcribe' and 'vedios' are misspelled. It should be 'Subscribe' and 'videos'.",
+          "severity": "warning"
+        },
+        {
+          "source": "gemini",
+          "timestampSec": 4,
+          "ruleText": "English spelling errors in any visible on-screen text.",
+          "detail": "The words 'Subcribe' and 'vedios' are misspelled. It should be 'Subscribe' and 'videos'.",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "name": "cutoff_text",
+      "group": "synthetic",
+      "expected": "gemini clipped/cut-off text",
+      "outcome": "caught",
+      "audioIssueCount": 0,
+      "visualIssueCount": 3,
+      "elapsedMs": 3050,
+      "visualError": null,
+      "issues": [
+        {
+          "source": "gemini",
+          "timestampSec": 0,
+          "ruleText": "Cut-off, truncated, or clipped on-screen text near frame edges or overlapping boxes.",
+          "detail": "The subtitle text 'Important delivery m...' is clipped off on the right edge of the frame.",
+          "severity": "error"
+        },
+        {
+          "source": "gemini",
+          "timestampSec": 2,
+          "ruleText": "Cut-off, truncated, or clipped on-screen text near frame edges or overlapping boxes.",
+          "detail": "The subtitle text 'Important delivery m...' is clipped off on the right edge of the frame.",
+          "severity": "error"
+        },
+        {
+          "source": "gemini",
+          "timestampSec": 4,
+          "ruleText": "Cut-off, truncated, or clipped on-screen text near frame edges or overlapping boxes.",
+          "detail": "The subtitle text 'Important delivery m...' is clipped off on the right edge of the frame.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duration_mismatch",
+      "group": "synthetic",
+      "expected": "gemini duration mismatch (5s vs 10s)",
+      "outcome": "caught",
+      "audioIssueCount": 0,
+      "visualIssueCount": 1,
+      "elapsedMs": 2733,
+      "visualError": null,
+      "issues": [
+        {
+          "source": "gemini",
+          "timestampSec": 5,
+          "ruleText": "Video length must be 10 seconds.",
+          "detail": "The video duration is 5.00 seconds, which violates the requirement of being 10 seconds.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "brief_1s_flash",
+      "group": "synthetic_blind_spot",
+      "expected": "expected miss (typo only at 0.6s-1.4s)",
+      "outcome": "expected_miss",
+      "audioIssueCount": 0,
+      "visualIssueCount": 0,
+      "elapsedMs": 1780,
+      "visualError": null,
+      "issues": []
+    }
+  ]
+}
